@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Input from "../components/Input";
-import Button from "../components/Button";
+import Input from "../../components/Input";
+import Button from "../../components/Button";
 
-export default function Login() {
-  const [form, setForm] = useState({ email: "", password: "" });
+export default function Signup() {
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
 
@@ -16,6 +16,7 @@ export default function Login() {
 
   function validate() {
     const next = {};
+    if (!form.name.trim()) next.name = "Name is required";
     if (!form.email.includes("@")) next.email = "Email must be valid";
     if (form.password.length < 8) next.password = "Password must be at least 8 characters";
     return next;
@@ -36,10 +37,19 @@ export default function Login() {
       <div className="w-full max-w-md border-2 border-black border-solid rounded-lg p-4">
         <p className="text-xs font-bold uppercase tracking-[0.18cm] text-moss-600">Alumni Skill Tracer</p>
         <h1 className="mt-2 font-display text-3xl font-semibold">Welcome</h1>
-        <p className="mt-2 text-sm text-ink/55">Sign in to see</p>
+        <p className="mt-2 text-sm text-ink/55">Sign up to see</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4 flex flex-col items-center" noValidate>
         <div className="w-full space-y-4">
+          <Input 
+            label="Name" 
+            type="text" 
+            name="name" 
+            placeholder="Enter your name" 
+            value={form.name} 
+            onChange={handleChange} 
+            error={errors.name}
+          />
           <Input 
             label="Email" 
             type="email" 
@@ -66,7 +76,7 @@ export default function Login() {
             className="w-auto mt-2"
             loading={status === "submitting"}
           >
-            {status === "submitting" ? "Signing in..." : "Sign in"}
+            {status === "submitting" ? "Signing up..." : "Sign up"}
           </Button>
         </form>
 
@@ -77,9 +87,9 @@ export default function Login() {
         )}
 
         <p className="mt-6 text-center text-sm text-ink/55">
-          Don't have an account?{" "}
-          <Link to="/signup" className="font-semibold text-moss-700 hover:underline">
-            Create an alumni account
+          Already have an account?{" "}
+          <Link to="/login" className="font-semibold text-moss-700 hover:underline">
+            Sign in
           </Link>
         </p>
       </div>
