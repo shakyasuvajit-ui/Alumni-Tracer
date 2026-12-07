@@ -14,11 +14,11 @@ export default function Dashboard() {
             <p className="text-xs font-bold uppercase tracking-[0.18cm] text-moss-600">Alumni Skill Tracer</p>
             <h1 className="text-xl font-bold font-display"> Dashboard</h1>
           </div>
-          <nav class="flex items-center gap-6 text-sm">
-            <a href="#" class="font-medium underline underline-offset-6">Dashboard</a>
-            <a href="#" class="text-gray-500 hover:text-gray-900">Alumni Directory</a>
-            <a href="#" class="text-gray-500 hover:text-gray-900">Career Paths</a>
-            <a href="#" class="text-gray-500 hover:text-gray-900">Q&A</a>
+          <nav className="flex items-center gap-6 text-sm">
+            <a href="#" className="font-medium underline underline-offset-6">Dashboard</a>
+            <a href="#" className="text-gray-500 hover:text-gray-900">Alumni Directory</a>
+            <a href="#" className="text-gray-500 hover:text-gray-900">Career Paths</a>
+            <a href="#" className="text-gray-500 hover:text-gray-900">Q&A</a>
           </nav>
           <div className="flex items-center gap-3">
             <span className="text-moss-700 font-medium text-ink/70">John Doe</span>
@@ -153,28 +153,28 @@ export default function Dashboard() {
             <div>
               <h2 className="text-lg font-bold font-display">Latest tips from Alumni</h2>
             </div>
-            <div class="space-y-4">
-              <div class="rounded-xl bg-slate-50 p-5">
-                <p class="text-base font-medium text-slate-900">
+            <div className="space-y-4">
+              <div className="rounded-xl bg-slate-50 p-5">
+                <p className="text-base font-medium text-slate-900">
                   “Intern early. It changed my first offer.”
                 </p>
-                <p class="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-slate-500">
                   Sita Maharjan · Frontend Engineer
                 </p>
               </div>
-              <div class="rounded-xl bg-slate-50 p-5">
-                <p class="text-base font-medium text-slate-900">
+              <div className="rounded-xl bg-slate-50 p-5">
+                <p className="text-base font-medium text-slate-900">
                   “Learn SQL before placements.”
                 </p>
-                <p class="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-slate-500">
                   Rohan Shrestha · Data Analyst
                 </p>
               </div>
-              <div class="rounded-xl bg-slate-50 p-5">
-                <p class="text-base font-medium text-slate-900">
+              <div className="rounded-xl bg-slate-50 p-5">
+                <p className="text-base font-medium text-slate-900">
                   “Build one real project, not five tutorials.”
                 </p>
-                <p class="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-slate-500">
                   Anisha Karki · Full-stack Developer
                 </p>
               </div>

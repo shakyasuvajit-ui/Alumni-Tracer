@@ -1,31 +1,18 @@
-import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
-import Login from './pages/login';
-import Signup from './pages/Signup';
-import Dashboard from './pages/Dashboard';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/auth/Login';
+import Signup from './pages/auth/Signup';
+import Dashboard from './pages/student/Dashboard';
+
 export default function App() {
-  return(
-          <BrowserRouter>
+  return (
+    <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<Login/>} />
-        <Route path="/signup" element={<Signup/>} />
-
-        <Route element={<ProtectedRoute roles={['student']} />}>
-          <Route path="/dashboard" element={<Dashboard/>} />
-          <Route path="/alumni" element={<AlumniDirectory/>} />
-          <Route path="/alumni/:id" element={<AlumniProfile/>} />
-          <Route path="/career-paths" element={<CareerPaths/>} />
-          <Route path="/questions" element={<Questions/>}/>
-        </Route>
-
-        <Route element={<ProtectedRoute roles={['alumni']} />}>
-          <Route path="/me" element={<MyProfile/>} />
-        </Route>
-
-        <Route element={<ProtectedRoute roles={['admin']} />}>
-          <Route path="/admin" element={<Analytics/>} />
-          <Route path="/admin/registrations" element={<Registrations/>} />
-        </Route>
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
