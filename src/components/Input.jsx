@@ -13,7 +13,7 @@ export default function Input({label, error, hint, className="", ...rest}){
                 ${error? "border-clay":"border-line"}`}
                 {...rest}/>
                 {error?(
-                    <p className ="mt-1.5 text-[13px] text-clay"> {error}</p>
+                    <p className ="mt-1.5 text-[13px] text-red-800"> {error}</p>
                 ):hint?(
                     <p className="mt-1.5 text-[13px] text-ink/60">{hint}</p>
                 ):null}

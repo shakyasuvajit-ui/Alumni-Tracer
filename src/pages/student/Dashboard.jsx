@@ -22,7 +22,7 @@ export default function Dashboard() {
           </nav>
           <div className="flex items-center gap-3">
             <span className="text-moss-700 font-medium text-ink/70">John Doe</span>
-            <Link to="/login" className="font-semibold text-sm hover:underline">Sign out</Link>
+            <Link to="/signup" className="font-semibold text-sm hover:underline">Sign out</Link>
           </div>
         </div>
       </header>
