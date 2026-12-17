@@ -5,7 +5,8 @@ import AlumniDirectory from './pages/student/AlumniDirectory';
 import CareerPaths from './pages/student/CareerPaths';
 import Questions from './pages/student/Questions';
 import QuestionInbox from './pages/alumni/QuestionInbox';
-
+import AlumniProfile from './pages/student/AlumniProfile';
+import MyProfile from './pages/alumni/MyProfile';
 export default function App() {
   return (
     <BrowserRouter>
@@ -17,6 +18,8 @@ export default function App() {
         <Route path="/careerpaths" element={<CareerPaths />} />
         <Route path="/questions" element={<Questions />} />
         <Route path="/inbox" element={<QuestionInbox />} />
+        <Route path="/alumniprofile" element={<AlumniProfile />} />
+        <Route path="/myprofile" element={<MyProfile />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </BrowserRouter>
