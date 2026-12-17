@@ -479,13 +479,9 @@ export default function MyProfile() {
               ))}
 
             </div>
-
-          </section>
-
-        </div>
-
-      </main>
-
+            </section>
+           </div>
+        </main>
     </div>
   );
 }
