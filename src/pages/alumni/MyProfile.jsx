@@ -127,31 +127,7 @@ export default function MyProfile() {
 
       <main className="mx-auto max-w-screen-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 
-        {/* Verification Section */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border-2 border-black bg-white p-4">
 
-          <div>
-            <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
-              ● Verified
-            </span>
-
-            <p className="mt-2 text-sm font-semibold">
-              Your profile is verified
-            </p>
-
-            <p className="text-xs text-gray-500">
-              Email verified and approved by admin. Last updated 12 Oct 2026.
-              Keep your career details current.
-            </p>
-          </div>
-
-          <Link to="/student/alumniprofile">
-            <Button variant="outline" size="sm">
-              Preview public profile
-            </Button>
-          </Link>
-
-        </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
 
