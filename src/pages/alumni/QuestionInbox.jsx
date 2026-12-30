@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useState, useEffect, useMemo, useRef } from "react";
+import AppHeader from "../../components/AppHeader";
 import Button from "../../components/Button";
 
 const STORAGE_KEY = "alumni_tracer_questions";
@@ -34,6 +34,7 @@ export default function QuestionInbox() {
   const [statusFilter, setStatusFilter] = useState("unanswered"); // "unanswered" | "all"
   const [fieldFilter, setFieldFilter] = useState("All fields");
   const [draftReplies, setDraftReplies] = useState({});
+  const nextAnswerIdRef = useRef(1);
 
   // Sync if student posts in another tab
   useEffect(() => {
@@ -52,18 +53,14 @@ export default function QuestionInbox() {
     }
   }, [questions]);
 
-  const navLinkClass = ({ isActive }) =>
-    isActive
-      ? "border-b-2 border-black pb-1 font-semibold text-black"
-      : "pb-1 text-neutral-500 hover:text-black";
-
   function handleReplySubmit(e, questionId) {
     e.preventDefault();
     const replyText = (draftReplies[questionId] || "").trim();
     if (!replyText) return;
 
+    nextAnswerIdRef.current += 1;
     const newAnswer = {
-      id: `a-${Date.now()}`,
+      id: `a-${nextAnswerIdRef.current}`,
       initials: CURRENT_ALUMNI.initials,
       author: CURRENT_ALUMNI.name,
       role: CURRENT_ALUMNI.role,
@@ -91,45 +88,22 @@ export default function QuestionInbox() {
     });
   }, [questions, statusFilter, fieldFilter]);
 
+  const navItems = [
+    { to: "/alumni/my-profile", label: "My Profile" },
+    { to: "/alumni/inbox", label: "Question Inbox", badge: unansweredCount },
+  ];
+
   return (
-    <div className="min-h-screen bg-slate-50 text-ink">
-      {/* Alumni Header */}
-      <header className="border-b-2 border-black bg-white px-6 py-4 shadow-sm">
-        <div className="flex w-full items-center justify-between px-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-moss-600">
-              Alumni Skill Tracer
-            </p>
-            <h1 className="font-display text-xl font-bold">Question Inbox</h1>
-          </div>
-
-          <nav className="flex items-center gap-6 text-sm">
-            <NavLink to="/alumni/profile" className={navLinkClass}>
-              My Profile
-            </NavLink>
-            <NavLink to="/alumni/inbox" className={navLinkClass}>
-              Question Inbox
-              {unansweredCount > 0 && (
-                <span className="ml-2 rounded-full bg-black px-2 py-0.5 text-[11px] font-bold text-white">
-                  {unansweredCount}
-                </span>
-              )}
-            </NavLink>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <span className="font-medium text-moss-700">
-              {CURRENT_ALUMNI.name}
-            </span>
-            <Link to="/signup" className="text-sm font-semibold hover:underline">
-              Sign out
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-canvas text-ink">
+      <AppHeader
+        brand="Alumni Tracer"
+        title="Question Inbox"
+        navItems={navItems}
+        userName={CURRENT_ALUMNI.name}
+      />
 
       {/* Main Content */}
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-8 px-6 py-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:gap-8 lg:px-8">
         {/* Left Sidebar: Inbox Summary & Field Filter */}
         <aside className="self-start rounded-lg border-2 border-black bg-white p-6 shadow-sm lg:col-span-4">
           <h2 className="font-display text-lg font-bold">Mentor Inbox</h2>

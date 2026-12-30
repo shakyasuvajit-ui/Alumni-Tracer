@@ -7,11 +7,8 @@ export default function Signup() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
-    name: "",
     email: "",
-    graduationYear: "",
-    department: "",
-    role: "alumni", // "alumni" | "student"
+    password: "",
   });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
@@ -24,19 +21,18 @@ export default function Signup() {
     }
   }
 
-  function handleRoleChange(role) {
-    setForm((prev) => ({ ...prev, role }));
-  }
-
   function validate() {
     const next = {};
-    if (!form.name.trim()) next.name = "Full name is required";
     if (!form.email.includes("@")) next.email = "Valid university email is required";
-    if (!form.graduationYear.trim() || !/^\d{4}$/.test(form.graduationYear.trim())) {
-      next.graduationYear = "Enter a valid 4-digit year";
-    }
-    if (!form.department.trim()) next.department = "Department is required";
+    if (!form.password.trim()) next.password = "Password is required";
     return next;
+  }
+
+  function routeByEmail(email) {
+    const normalized = email.trim().toLowerCase();
+    if (normalized.includes("admin")) return "/admin/analytics";
+    if (normalized.includes("alumni")) return "/alumni/my-profile";
+    return "/student/dashboard";
   }
 
   function handleSubmit(e) {
@@ -47,12 +43,15 @@ export default function Signup() {
 
     setStatus("submitting");
     setTimeout(() => {
-      if (form.role === "alumni") {
-        navigate("/alumni/profile");
-      } else {
-        navigate("/dashboard");
-      }
+      navigate(routeByEmail(form.email));
     }, 600);
+  }
+
+  function handleGoogleSignIn() {
+    setStatus("google");
+    setTimeout(() => {
+      navigate("/student/dashboard");
+    }, 400);
   }
 
   return (
@@ -81,97 +80,75 @@ export default function Signup() {
       </div>
 
       <div className="flex items-center justify-center px-6 py-12 lg:col-span-7 lg:px-16">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-[400px]">
           <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-black">
-              Access your account
+            <h1 className="font-display text-[28px] font-bold tracking-tight text-ink">
+              Sign in
             </h1>
-            <p className="mt-1 text-sm text-neutral-500">
-              Use your university email to sign in.
+            <p className="mt-1 text-sm text-ink-muted">
+              Welcome back. Enter your details to continue.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
             <Input
-              label="Full name"
-              type="text"
-              name="name"
-              placeholder="John Doe"
-              value={form.name}
-              onChange={handleChange}
-              error={errors.name}
-            />
-
-            <Input
-              label="University email"
+              label="Email"
               type="email"
               name="email"
+              autoComplete="email"
               placeholder="name@kusoed.edu.np"
               value={form.email}
               onChange={handleChange}
               error={errors.email}
             />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Input
-                label="Graduation year"
-                type="text"
-                name="graduationYear"
-                placeholder="2026"
-                value={form.graduationYear}
-                onChange={handleChange}
-                error={errors.graduationYear}
-              />
-              <Input
-                label="Department"
-                type="text"
-                name="department"
-                placeholder="BTech Ed in IT"
-                value={form.department}
-                onChange={handleChange}
-                error={errors.department}
-              />
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-xs font-medium text-neutral-600">
-                I am a
-              </label>
-              <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-neutral-300">
-                <button
-                  type="button"
-                  onClick={() => handleRoleChange("alumni")}
-                  className={`py-2.5 text-sm font-medium transition ${
-                    form.role === "alumni"
-                      ? "bg-black text-white"
-                      : "bg-white text-neutral-600 hover:bg-neutral-50"
-                  }`}
-                >
-                  Alumni
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleRoleChange("student")}
-                  className={`border-l border-neutral-300 py-2.5 text-sm font-medium transition ${
-                    form.role === "student"
-                      ? "bg-black text-white"
-                      : "bg-white text-neutral-600 hover:bg-neutral-50"
-                  }`}
-                >
-                  Current student
-                </button>
-              </div>
-            </div>
+            <Input
+              label="Password"
+              type="password"
+              name="password"
+              autoComplete="current-password"
+              placeholder="••••••••"
+              value={form.password}
+              onChange={handleChange}
+              error={errors.password}
+            />
 
             <Button
               type="submit"
               size="lg"
-              className="mt-4 w-full rounded-lg bg-black py-3 text-sm font-medium text-white hover:bg-neutral-800"
+              className="mt-2 w-full"
               loading={status === "submitting"}
+              disabled={status === "google"}
             >
-              {status === "submitting" ? "Continuing..." : "Continue"}
+              {status === "submitting" ? "Signing in..." : "Sign in"}
             </Button>
           </form>
+
+          <div className="my-5 flex items-center gap-3">
+            <span className="h-px flex-1 bg-line/70" />
+            <span className="text-xs font-medium text-ink-muted">or</span>
+            <span className="h-px flex-1 bg-line/70" />
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            className="w-full"
+            loading={status === "google"}
+            disabled={status === "submitting"}
+            onClick={handleGoogleSignIn}
+          >
+            {status !== "google" && (
+              <span
+                aria-hidden="true"
+                className="flex h-5 w-5 items-center justify-center rounded-full bg-subtle text-[11px] font-bold text-ink"
+              >
+                G
+              </span>
+            )}
+            <span>Sign in with Google</span>
+          </Button>
         </div>
       </div>
     </div>

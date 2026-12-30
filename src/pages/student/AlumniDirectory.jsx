@@ -1,7 +1,15 @@
 import { useState, useMemo } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
+import AppHeader from "../../components/AppHeader";
 import Button from "../../components/Button";
 import Input from "../../components/Input";
+
+const STUDENT_NAV_ITEMS = [
+  { to: "/student/dashboard", label: "Dashboard" },
+  { to: "/student/alumnidirectory", label: "Alumni Directory" },
+  { to: "/student/careerpaths", label: "Career Paths" },
+  { to: "/student/questions", label: "Q&A" },
+];
 
 const MOCK_ALUMNI = [
   {
@@ -11,7 +19,7 @@ const MOCK_ALUMNI = [
     role: "Frontend Engineer",
     company: "Himalayan Tech",
     department: "BTech Ed in IT",
-    year: "2023",
+    year: "2024",
     industry: "Financial Technology/Banking",
     skills: ["React.js", "TypeScript", "Figma"],
     updatedAt: 6,
@@ -23,7 +31,7 @@ const MOCK_ALUMNI = [
     role: "Data Analyst",
     company: "Everest Pay",
     department: "BTech Ed in IT",
-    year: "2022",
+    year: "2023",
     industry: "Financial Technology/Banking",
     skills: ["SQL", "Python", "Power BI"],
     updatedAt: 5,
@@ -35,7 +43,7 @@ const MOCK_ALUMNI = [
     role: "Full-stack Developer",
     company: "Patan Softworks",
     department: "BTech Ed in IT",
-    year: "2023",
+    year: "2024",
     industry: "Financial Technology/Banking",
     skills: ["Node.js", "PostgreSQL", "React.js"],
     updatedAt: 4,
@@ -47,7 +55,7 @@ const MOCK_ALUMNI = [
     role: "DevOps Engineer",
     company: "Bagmati Cloud",
     department: "BTech Ed in IT",
-    year: "2021",
+    year: "2023",
     industry: "SaaS & Enterprise software",
     skills: ["AWS", "Docker", "CI/CD"],
     updatedAt: 3,
@@ -59,7 +67,7 @@ const MOCK_ALUMNI = [
     role: "UI/UX Designer",
     company: "Lumbini Health Systems",
     department: "BTech Ed in IT",
-    year: "2024",
+    year: "2025",
     industry: "Healthcare",
     skills: ["Figma", "Prototyping", "User research"],
     updatedAt: 2,
@@ -71,7 +79,7 @@ const MOCK_ALUMNI = [
     role: "Higher Studies",
     company: "MSc Data Science",
     department: "BTech Ed in IT",
-    year: "2022",
+    year: "2026",
     industry: "SaaS & Enterprise software",
     skills: ["Python", "Machine learning", "Research"],
     updatedAt: 1,
@@ -79,7 +87,7 @@ const MOCK_ALUMNI = [
 ];
 
 const DEPARTMENTS = ["BTech Ed in IT", "BE Computer", "BBA", "BSc Environmental"];
-const YEARS = ["2020", "2021", "2022", "2023", "2024", "2025", "2026"];
+const YEARS = ["2023", "2024", "2025", "2026"];
 const INDUSTRIES = [
   "Financial Technology/Banking",
   "Healthcare",
@@ -96,11 +104,6 @@ export default function AlumniDirectory() {
   const [selectedIndustries, setSelectedIndustries] = useState([]);
   const [selectedSkills, setSelectedSkills] = useState([]);
   const [sortBy, setSortBy] = useState("recent");
-
-  const navLinkClass = ({ isActive }) =>
-    isActive
-      ? "border-b-2 border-black pb-1 font-semibold text-black"
-      : "pb-1 text-neutral-500 hover:text-black";
 
   function toggleFilter(list, setList, value) {
     setList((prev) =>
@@ -152,43 +155,16 @@ export default function AlumniDirectory() {
   }, [searchQuery, selectedDepartments, selectedYears, selectedIndustries, selectedSkills, sortBy]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-ink">
-      {/* Header matching Dashboard.jsx */}
-      <header className="border-b-2 border-black bg-white px-6 py-4 shadow-sm">
-        <div className="flex w-full items-center justify-between px-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-moss-600">
-              Alumni Skill Tracer
-            </p>
-            <h1 className="font-display text-xl font-bold">Alumni Directory</h1>
-          </div>
-
-          <nav className="flex items-center gap-6 text-sm">
-            <NavLink to="/dashboard" className={navLinkClass}>
-              Dashboard
-            </NavLink>
-            <NavLink to="/alumnidirectory" className={navLinkClass}>
-              Alumni Directory
-            </NavLink>
-            <NavLink to="/careerpaths" className={navLinkClass}>
-              Career Paths
-            </NavLink>
-            <NavLink to="/questions" className={navLinkClass}>
-              Q&amp;A
-            </NavLink>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <span className="font-medium text-moss-700">John Doe</span>
-            <Link to="/signup" className="text-sm font-semibold hover:underline">
-              Sign out
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-canvas text-ink">
+      <AppHeader
+        brand="Alumni Tracer"
+        title="Alumni Directory"
+        navItems={STUDENT_NAV_ITEMS}
+        userName="John Doe"
+      />
 
       {/* Main Content */}
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-8 px-6 py-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:gap-8 lg:px-8">
         {/* Left Filters Sidebar */}
         <aside className="self-start rounded-lg border-2 border-black bg-white p-5 shadow-sm lg:col-span-3">
           <div className="flex items-center justify-between">
@@ -295,9 +271,7 @@ export default function AlumniDirectory() {
           </div>
         </aside>
 
-        {/* Right Directory Content */}
         <section className="space-y-6 lg:col-span-9">
-          {/* Search Bar matching Dashboard filter bar */}
           <form
             onSubmit={handleSearch}
             className="flex flex-col gap-3 rounded-lg border-2 border-black bg-white p-4 shadow-sm sm:flex-row sm:items-center"
@@ -321,7 +295,7 @@ export default function AlumniDirectory() {
           {/* Count & Sort Bar */}
           <div className="flex items-center justify-between text-sm text-ink/70">
             <p className="font-medium">
-              Showing <span className="font-bold text-moss-700">{filteredAlumni.length}</span> verified alumni
+              Showing <span className="font-bold text-moss-700">{filteredAlumni.length}</span> alumni
             </p>
             <div className="flex items-center gap-1.5">
               <span>Sort:</span>
@@ -382,14 +356,15 @@ export default function AlumniDirectory() {
                   {/* Card Actions */}
                   <div className="mt-5 grid grid-cols-2 gap-3">
                     <Link
-                      to={`/alumni/${person.id}`}
+                      // to={`/alumni/${person.id}`}
+                      to={`/student/alumniprofile`}
                       className="rounded-lg border-2 border-black bg-white py-2 text-center text-xs font-semibold text-black transition hover:bg-slate-50"
                     >
                       View profile
                     </Link>
                     <Link
-                      to={`/questions?alumni=${person.id}`}
-                      className="rounded-lg border-2 border-black bg-white py-2 text-center text-xs font-semibold text-black transition hover:bg-slate-50"
+                      to={`/student/questions?alumni=${person.id}`}
+                      className="rounded-lg border-2 border-ink bg-surface py-2 text-center text-xs font-semibold text-ink transition hover:bg-canvas"
                     >
                       Ask a question
                     </Link>

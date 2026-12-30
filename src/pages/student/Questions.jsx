@@ -1,6 +1,13 @@
 import { useState, useEffect, useMemo } from "react";
-import { Link, NavLink } from "react-router-dom";
+import AppHeader from "../../components/AppHeader";
 import Button from "../../components/Button";
+
+const STUDENT_NAV_ITEMS = [
+  { to: "/student/dashboard", label: "Dashboard" },
+  { to: "/student/alumnidirectory", label: "Alumni Directory" },
+  { to: "/student/careerpaths", label: "Career Paths" },
+  { to: "/student/questions", label: "Q&A" },
+];
 
 const STORAGE_KEY = "alumni_tracer_questions";
 
@@ -100,17 +107,12 @@ export default function Questions() {
   const [field, setField] = useState("Software Development");
   const [questionText, setQuestionText] = useState("");
   const [error, setError] = useState("");
-  const [activeTab, setActiveTab] = useState("all"); // "all" | "answered" | "mine"
+  const [activeTab, setActiveTab] = useState("all"); 
   const [expandedIds, setExpandedIds] = useState(["q1"]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
   }, [questions]);
-
-  const navLinkClass = ({ isActive }) =>
-    isActive
-      ? "border-b-2 border-black pb-1 font-semibold text-black"
-      : "pb-1 text-neutral-500 hover:text-black";
 
   function handlePostQuestion(e) {
     e.preventDefault();
@@ -155,45 +157,16 @@ export default function Questions() {
   }, [questions, activeTab]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-ink">
-      {/* Header */}
-      <header className="border-b-2 border-black bg-white px-6 py-4 shadow-sm">
-        <div className="flex w-full items-center justify-between px-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-moss-600">
-              Alumni Skill Tracer
-            </p>
-            <h1 className="font-display text-xl font-bold">
-              Questions &amp; Answers
-            </h1>
-          </div>
-
-          <nav className="flex items-center gap-6 text-sm">
-            <NavLink to="/dashboard" className={navLinkClass}>
-              Dashboard
-            </NavLink>
-            <NavLink to="/alumnidirectory" className={navLinkClass}>
-              Alumni Directory
-            </NavLink>
-            <NavLink to="/careerpaths" className={navLinkClass}>
-              Career Paths
-            </NavLink>
-            <NavLink to="/questions" className={navLinkClass}>
-              Q&amp;A
-            </NavLink>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <span className="font-medium text-moss-700">John Doe</span>
-            <Link to="/signup" className="text-sm font-semibold hover:underline">
-              Sign out
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-canvas text-ink">
+      <AppHeader
+        brand="Alumni Tracer"
+        title="Questions & Answers"
+        navItems={STUDENT_NAV_ITEMS}
+        userName="John Doe"
+      />
 
       {/* Main Content */}
-      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-8 px-6 py-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:gap-8 lg:px-8">
         {/* Left: Ask a Question Form */}
         <aside className="self-start rounded-lg border-2 border-black bg-white p-6 shadow-sm lg:col-span-4">
           <h2 className="font-display text-lg font-bold">Ask a question</h2>
